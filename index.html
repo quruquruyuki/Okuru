@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#eef4fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Okuru">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=1">
+<link rel="icon" href="icons/icon-192.png?v=1">
+<title>Okuru</title>
+<style>
+:root{--bg:#eef4fb;--card:#fff;--ink:#1c2533;--mu:#6b7585;--mu2:#9aa3b1;--line:#dfe6ef;--accent:#2f6fde;--accent-bg:#e5eefc;--ok:#2e8a57;--ok-bg:#e6f4ec;--bad:#d1453b;--bad-bg:#fcebea}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0;touch-action:manipulation}
+input{font:inherit;color:var(--ink)}
+.hidden{display:none!important}
+main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 40px)}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:40px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:15px}
+.link{color:var(--accent);font-size:14px;padding:6px 4px}
+h1{font-size:26px;margin:26px 0 4px;letter-spacing:-.01em;line-height:1.3}
+h2{font-size:16px;margin:22px 0 8px}
+.desc{color:var(--mu);margin:0 0 16px;font-size:14px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(20,40,80,.05)}
+.big{display:flex;align-items:center;justify-content:space-between;width:100%;padding:20px 20px;border-radius:16px;font-size:17px;font-weight:700;margin:10px 0;text-align:left}
+.big.pri{background:var(--ink);color:#fff}
+.big.sec{background:var(--card);border:1px solid var(--line)}
+.big small{display:block;font-weight:400;font-size:12.5px;opacity:.7;margin-top:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:600;background:var(--accent);color:#fff;min-height:46px}
+.btn.full{width:100%}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad-bg);color:var(--bad)}
+.btn:disabled{opacity:.45}
+.btns{display:flex;gap:10px;margin-top:12px}.btns>.btn{flex:1}
+.inp{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:16px}
+.code-inp{font-size:28px!important;letter-spacing:.35em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.drop{border:2px dashed #b9c8dd;border-radius:16px;padding:26px 16px;text-align:center;color:var(--mu);background:#f7faff}
+.drop.on{border-color:var(--accent);background:var(--accent-bg)}
+.drop b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.files{margin:8px 0 0;padding:0;list-style:none}
+.files li{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.files li:last-child{border-bottom:none}
+.files .ic{width:38px;height:38px;border-radius:9px;background:var(--accent-bg);display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden;font-size:18px}
+.files .ic img{width:100%;height:100%;object-fit:cover}
+.files .nm{flex:1;min-width:0}
+.files .nm div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px}
+.files .nm span{font-size:12px;color:var(--mu)}
+.files .x{color:var(--mu2);font-size:20px;padding:4px 8px}
+.files .act{display:flex;gap:6px}
+.files .act button{font-size:13px;padding:6px 10px;border-radius:9px;background:var(--accent-bg);color:var(--accent);font-weight:600}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.row label{font-size:14.5px}
+.sw{position:relative;width:48px;height:28px;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#cfd6e0;border-radius:20px;transition:.2s}
+.sw span:before{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:var(--ok)}.sw input:checked+span:before{transform:translateX(20px)}
+.qr{display:flex;justify-content:center;padding:8px 0}
+.qr svg{width:200px;height:200px}
+.code{font-size:40px;font-weight:800;letter-spacing:.18em;text-align:center;font-variant-numeric:tabular-nums;margin:4px 0}
+.center{text-align:center}
+.small{font-size:12.5px;color:var(--mu)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:3px 10px;border-radius:20px;background:var(--accent-bg);color:var(--accent);font-weight:600}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.peer{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fff}
+.peer .h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.peer .h b{font-size:15px}
+.bar{height:8px;border-radius:8px;background:#e3e9f2;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.bar.ok i{background:var(--ok)}
+.feat{margin-top:28px}
+.feat div{margin:14px 0}
+.feat b{color:var(--accent);font-size:14.5px}
+.feat p{margin:2px 0 0;color:var(--mu);font-size:13.5px}
+.msg{font-size:13px;color:var(--bad);min-height:1.4em;margin:6px 0 0}
+.spin{width:30px;height:30px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp .9s linear infinite;margin:10px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 30px);transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;transition:.2s;z-index:70;pointer-events:none;max-width:90%}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+<!-- 画面の拡大を止める（2本指・ダブルタップ・入力時の自動拡大） -->
+<style>html,body{touch-action:manipulation}input,textarea,select{font-size:16px !important}</style>
+<script>["gesturestart","gesturechange"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));</script>
+</head>
+<body>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<input type="file" id="picker" multiple class="hidden">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+<script>if ("serviceWorker" in navigator && !location.search.includes("test=")) navigator.serviceWorker.register("sw.js");</script>
+</body>
+</html>
