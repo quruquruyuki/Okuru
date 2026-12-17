@@ -96,7 +96,7 @@ const VIEWS = {};
 function go(v) { view = v; VIEWS[v](); window.scrollTo(0, 0); }
 function top(back = true) {
   return `<div class="top">
-    <div class="logo"><i>↗</i>Okuru</div>
+    <div class="logo"><img src="icons/icon-192.png?v=2" alt="" style="width:26px;height:26px;border-radius:7px">Okuru</div>
     <div>${back ? `<button class="link" data-act="home">トップ</button>` : ""}${!TEST && user && !back ? `<button class="link" data-act="logout">ログアウト</button>` : ""}</div>
   </div>`;
 }
