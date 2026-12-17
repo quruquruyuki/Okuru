@@ -78,6 +78,11 @@ Deno.serve(async (req) => {
   try {
     // deno-lint-ignore no-explicit-any
     const body: any = await req.json().catch(() => ({}));
+    // 設定確認用：TURNのキーが入っていて使えるかを「はい／いいえ」だけ返す（キーや資格情報は返さない）
+    if (body.action === "check") {
+      const r = await ice();
+      return json({ keys: !!(TURN_KEY_ID && TURN_TOKEN), turn: r.turn });
+    }
     await whoami(req);
     switch (body.action) {
       case "ice": return json(await ice());
